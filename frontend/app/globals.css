@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   Design Tokens — OKLCH, terminal-green accent palette
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Accent — terminal green: sharp, technical, confident */
+  --color-accent:          oklch(0.74 0.17 142);
+  --color-accent-dim:      oklch(0.74 0.17 142 / 0.12);
+  --color-accent-border:   oklch(0.74 0.17 142 / 0.35);
+
+  /* Surfaces — tinted toward green hue neighborhood (hue ~140-150) */
+  --color-surface:         oklch(0.97 0.007 145);   /* dominant bg */
+  --color-surface-raised:  oklch(0.94 0.010 145);   /* cards, one step up */
+  --color-surface-inset:   oklch(0.92 0.012 145);   /* code blocks */
+
+  /* Text — cool-neutral, high contrast, no pure black */
+  --color-text-primary:    oklch(0.16 0.010 145);
+  --color-text-secondary:  oklch(0.46 0.012 145);
+  --color-text-tertiary:   oklch(0.62 0.009 145);
+
+  /* Borders */
+  --color-border:          oklch(0.87 0.010 145);
+  --color-border-strong:   oklch(0.78 0.014 145);
+
+  /* Fonts — set by layout.tsx via next/font */
+  --font-display: var(--font-space-grotesk), "Helvetica Neue", sans-serif;
+  --font-body:    var(--font-figtree), system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains-mono), "Fira Code", monospace;
+
+  /* Type scale */
+  --text-display:  clamp(3rem, 7vw, 5.5rem);
+  --text-headline: clamp(1.75rem, 3.5vw, 2.5rem);
+  --text-title:    1.125rem;
+  --text-body:     0.9375rem;
+  --text-label:    0.75rem;
+  --text-mono:     0.8125rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-std:      cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Base Reset
+   ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  min-height: 100dvh;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Selection
+   ───────────────────────────────────────────────────────────── */
+::selection {
+  background: var(--color-accent-dim);
+  color: var(--color-text-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Focus ring
+   ───────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Nav underline micro-interaction (CSS only, respects motion)
+   ───────────────────────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  transition: color 180ms var(--ease-std);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width 220ms var(--ease-out-expo);
+}
+
+.nav-link:hover {
+  color: var(--color-text-primary);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+.nav-link[aria-current="page"]::after {
+  width: 100%;
+  opacity: 0.7;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Prose — markdown content
+   ───────────────────────────────────────────────────────────── */
+.prose {
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+.prose p {
+  margin: 0 0 1.25em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.prose h1 { font-size: clamp(1.5rem, 3vw, 2rem);    margin: 2em 0 0.6em; }
+.prose h2 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); margin: 1.75em 0 0.5em; }
+.prose h3 { font-size: 1.0625rem;                    margin: 1.5em 0 0.4em; }
+.prose h4 { font-size: var(--text-body);             margin: 1.25em 0 0.4em; }
+
+.prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-surface-inset);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  background: var(--color-surface-inset);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 1.25em 1.5em;
+  overflow-x: auto;
+  font-size: 0.875em;
+  line-height: 1.65;
+  margin: 0 0 1.25em;
+}
+
+.prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+  margin: 0 0 1.25em;
+}
+
+.prose li {
+  margin-bottom: 0.35em;
+}
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 0.75em 1.25em;
+  border-left: 2px solid var(--color-border-strong);
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2em 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875em;
+  margin: 0 0 1.25em;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.prose th {
+  background: var(--color-surface-raised);
+  font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Reduced motion — nuclear override for OS-level preference
+   ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
